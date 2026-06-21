@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MuslimOs – Compagnon islamique</title>
+    <link rel="icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg0: #04050A;
+            --bg1: #07080F;
+            --bg2: #0B0D18;
+            --vert: #2C9B5E;
+            --vert-clair: #4CDB8C;
+            --vert-pale: #8EECB0;
+            --vert-fonce: #1E6B40;
+            --fg0: #EEE9DC;
+            --fg1: #BDB59A;
+            --fg2: #7A7260;
+            --fg3: #4A4438;
+            --gold: #C8A84B;
+            --gold2: #B8923A;
+            --border: rgba(44,155,94,0.07);
+            --border2: rgba(255,255,255,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg0);
+            color: var(--fg0);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-fade { animation: fadeUp 0.6s ease both; }
+        .anim-fade:nth-child(1) { animation-delay: 0s; }
+        .anim-fade:nth-child(2) { animation-delay: 0.1s; }
+        .anim-fade:nth-child(3) { animation-delay: 0.2s; }
+        .anim-fade:nth-child(4) { animation-delay: 0.3s; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 28px;
+            background: rgba(4,5,10,0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+        }
+        .nav-logo img {
+            width: 32px; height: 32px; border-radius: 8px;
+        }
+        .nav-logo span {
+            font-weight: 900; font-size: 1.1rem; color: var(--fg0);
+            letter-spacing: -0.3px;
+        }
+        .nav-logo span em {
+            color: var(--vert-clair);
+            font-style: normal;
+        }
+        .nav-links {
+            display: flex; align-items: center; gap: 24px;
+        }
+        .nav-links a {
+            color: var(--fg2);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--fg0);
+        }
+        .nav-btn {
+            padding: 8px 24px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+            color: #000;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+            box-shadow: 0 2px 12px rgba(44,155,94,0.2);
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(44,155,94,0.35);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 120px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(44,155,94,0.06), transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: rgba(44,155,94,0.04);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--vert-clair);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 8vw, 4.4rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: var(--fg0);
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--vert-pale), var(--vert-clair), var(--vert));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--fg2);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.8;
+        }
+        .hero-actions {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+        }
+        .btn-primary {
+            padding: 14px 34px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+            color: #000;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 20px rgba(44,155,94,0.25);
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(44,155,94,0.4);
+        }
+        .btn-secondary {
+            padding: 14px 34px;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--fg1);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: var(--border2);
+            color: var(--fg0);
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 52px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--vert-clair);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--fg3);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 4px;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            padding: 40px 24px 60px;
+            max-width: 960px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .feature-card {
+            background: var(--bg1);
+            border-radius: 16px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: 0.25s;
+        }
+        .feature-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .feature-icon {
+            margin-bottom: 12px;
+            color: var(--vert-clair);
+        }
+        .feature-icon svg {
+            width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.8;
+        }
+        .feature-title {
+            font-weight: 700;
+            color: var(--fg0);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .feature-desc {
+            font-size: 0.8rem;
+            color: var(--fg2);
+            line-height: 1.5;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 20px 24px 64px;
+            max-width: 840px;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+        }
+        .pricing h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--fg0);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .pricing p {
+            color: var(--fg2);
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+        .pricing-card {
+            background: var(--bg1);
+            border-radius: 16px;
+            padding: 24px 20px;
+            border: 1px solid var(--border);
+            transition: 0.25s;
+            text-align: left;
+        }
+        .pricing-card:hover {
+            border-color: var(--border2);
+        }
+        .pricing-card.popular {
+            border-color: var(--vert);
+            background: var(--bg2);
+            position: relative;
+        }
+        .pricing-card.popular::before {
+            content: 'Recommandé';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--vert);
+            color: #000;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .pricing-name {
+            font-weight: 700;
+            color: var(--fg0);
+            font-size: 1rem;
+        }
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--vert-clair);
+            margin: 6px 0 4px;
+        }
+        .pricing-price small {
+            font-size: 0.8rem;
+            color: var(--fg3);
+            font-weight: 500;
+        }
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0 18px;
+            font-size: 0.8rem;
+            color: var(--fg2);
+        }
+        .pricing-features li {
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pricing-features li svg {
+            width: 14px; height: 14px; stroke: var(--vert-clair); fill: none; stroke-width: 2.5;
+            flex-shrink: 0;
+        }
+        .pricing-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: var(--border2);
+            color: var(--fg1);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .pricing-btn:hover {
+            background: var(--border);
+            color: var(--fg0);
+        }
+        .pricing-card.popular .pricing-btn {
+            background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+            color: #000;
+            box-shadow: 0 4px 16px rgba(44,155,94,0.2);
+        }
+        .pricing-card.popular .pricing-btn:hover {
+            box-shadow: 0 6px 24px rgba(44,155,94,0.35);
+            transform: translateY(-1px);
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 40px 24px 64px;
+            border-top: 1px solid var(--border);
+        }
+        .cta h2 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--fg0);
+            margin-bottom: 8px;
+        }
+        .cta p {
+            color: var(--fg2);
+            margin-bottom: 28px;
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 20px;
+            text-align: center;
+            color: var(--fg3);
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .footer a {
+            color: var(--fg3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: var(--fg1);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links a { display: none; }
+            .hero { padding: 100px 16px 40px; }
+            .features { grid-template-columns: repeat(2, 1fr); padding: 24px 16px 40px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <a class="nav-logo" href="#">
+        <img src="icon-192.png" alt="MuslimOs">
+        <span>Muslim<em>Os</em></span>
+    </a>
+    <div class="nav-links">
+        <a href="#features">Fonctionnalités</a>
+        <a href="#pricing">Tarifs</a>
+        <button class="nav-btn" onclick="goToApp()">Connexion</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge anim-fade">Application islamique</div>
+    <h1 class="anim-fade">Vis ta foi.<br><em>Pleinement.</em></h1>
+    <p class="anim-fade">Coran, prières, Adhkar, Hadiths, journal spirituel et intelligence artificielle de soutien — tout réuni dans une seule application.</p>
+    <div class="hero-actions anim-fade">
+        <button class="btn-primary" onclick="goToApp()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            Ouvrir l'application
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            En savoir plus
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+    </div>
+    <div class="hero-stats anim-fade">
+        <div class="stat-item"><div class="stat-number">114</div><div class="stat-label">Sourates</div></div>
+        <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">Recueils de hadiths</div></div>
+        <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">IA de soutien</div></div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<div id="features" class="features">
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="feature-title">Coran complet</div>
+        <div class="feature-desc">114 sourates avec audio et sous-titres</div>
+    </div>
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="feature-title">Prières & Adhkar</div>
+        <div class="feature-desc">Suivi quotidien avec rappels</div>
+    </div>
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="feature-title">IA islamique</div>
+        <div class="feature-desc">Soutien personnalisé 24h/24</div>
+    </div>
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="feature-title">Hadiths</div>
+        <div class="feature-desc">8 collections authentiques</div>
+    </div>
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <div class="feature-title">Journal spirituel</div>
+        <div class="feature-desc">Privé, sécurisé et exportable</div>
+    </div>
+    <div class="feature-card anim-fade">
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="feature-title">100 % privé</div>
+        <div class="feature-desc">Données chiffrées, respect de la vie privée</div>
+    </div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing" class="pricing anim-fade">
+    <h2>Choisissez votre plan</h2>
+    <p>L'essentiel est gratuit. Passez à Premium pour débloquer toutes les fonctionnalités.</p>
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-price">0 € <small>/mois</small></div>
+            <ul class="pricing-features">
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Coran complet</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Prières & Qibla</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Adhkar & Douas</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Jeux islamiques</li>
+            </ul>
+            <button class="pricing-btn" onclick="goToApp()">Choisir</button>
+        </div>
+        <div class="pricing-card popular">
+            <div class="pricing-name">Premium</div>
+            <div class="pricing-price">5,99 € <small>/mois</small></div>
+            <ul class="pricing-features">
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Tout Starter</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hadiths complets</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Journal privé</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>IA islamique</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Dessin & Notes</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Support prioritaire</li>
+            </ul>
+            <button class="pricing-btn" onclick="goToApp()">Essayer Premium</button>
+        </div>
+        <div class="pricing-card">
+            <div class="pricing-name">Ultimate</div>
+            <div class="pricing-price">9,99 € <small>/mois</small></div>
+            <ul class="pricing-features">
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Tout Premium</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Savants islamiques</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Femmes de l'Islam</li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Export PDF</li>
+            </ul>
+            <button class="pricing-btn" onclick="goToApp()">Choisir</button>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta anim-fade">
+    <h2>Prêt à commencer ?</h2>
+    <p>Rejoignez des milliers de personnes qui utilisent MuslimOs pour enrichir leur foi.</p>
+    <button class="btn-primary" onclick="goToApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        Ouvrir l'application
+    </button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <span>© 2025 MuslimOs · Fait avec dévotion pour la Oumma</span>
+    <a href="legal.html">Mentions légales</a>
+    <a href="legal.html#confidentialite">Confidentialité</a>
+    <a href="mailto:contact@muslimos.fr">Contact</a>
+</footer>
+
+<script>
+    function goToApp() { window.location.href = 'app.html'; }
+    function goToLogin() { window.location.href = 'app.html#login'; }
+</script>
+
+</body>
+</html>
